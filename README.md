@@ -1,79 +1,17 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Weather App
 
-# Getting Started
+A React Native forecast app for Android and iOS. Search for a city or postal code, use your approximate location, save places, and inspect hourly and seven-day forecasts. The last successful forecast for a visited city is available offline.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+## Development
 
-## Step 1: Start the Metro Server
+Use the Node major in `.node-version` and run `npm ci`. Android uses JDK 17 and the SDK, build tools, and NDK declared in `android/build.gradle`. For iOS, run `bundle install` and `bundle exec pod install --project-directory=ios`.
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+Start Metro with `npm start`, then run `npm run android` or `npm run ios` in another terminal. On a connected Android device, Metro can be forwarded with `adb reverse tcp:8081 tcp:8081`.
 
-To start Metro, run the following command from the _root_ of your React Native project:
+Run `npm run lint`, `npm run typecheck`, and `npm test -- --runInBand --no-watchman` for local checks.
 
-```bash
-# using npm
-npm start
+## Weather data and location
 
-# OR using Yarn
-yarn start
-```
+The development build uses the public [Open-Meteo](https://open-meteo.com/) forecast, geocoding, and air-quality endpoints over HTTPS. Check [Open-Meteo's usage terms](https://open-meteo.com/en/pricing) before commercial distribution. A commercial provider credential belongs on a backend.
 
-## Step 2: Start your Application
-
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
-
-```bash
-# using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### For iOS
-
-```bash
-# using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
-
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
-
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The app requests location only after tapping **Use my location**. Coordinates are rounded before lookup and retained locally with the active place and recent searches. Users can choose a city manually without granting device location access.
